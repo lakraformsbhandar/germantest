@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Test - Start Deutsch 1 (Übungssatz 01)</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #3182ce;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #cbd5e0;
+    --text: #1a202c;
+    --success: #2f855a;
+    --danger: #c53030;
+    --paper: #fcfbf9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Header Bar */
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: #ecc94b;
+    color: #1a202c;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+  .brand h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .student-tag {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .timer-box {
+    background: #fff;
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #ecc94b;
+  }
+  .timer-box.warning {
+    background: #fff5f5;
+    color: var(--danger);
+    border-color: var(--danger);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* Container */
+  .container {
+    max-width: 960px;
+    margin: 28px auto;
+    padding: 0 16px 60px;
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    max-width: 620px;
+    margin: 40px auto;
+    border-top: 6px solid var(--primary);
+  }
+  .start-card h2 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .start-card p.sub {
+    color: #4a5568;
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+  .exam-structure {
+    background: #edf2f7;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: left;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+  }
+  .exam-structure div {
+    padding: 6px 0;
+    border-bottom: 1px solid #cbd5e0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .exam-structure div:last-child { border-bottom: none; }
+  .input-group {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  .input-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .input-group input:focus { border-color: var(--secondary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn:hover { background: var(--secondary); }
+  .btn:active { transform: scale(0.98); }
+  .btn-success { background: var(--success); }
+  .btn-success:hover { background: #276749; }
+
+  /* Progress Steps */
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    background: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .step {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #a0aec0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step.active { color: var(--primary); }
+  .step.done { color: var(--success); }
+
+  /* Exam Paper Styling */
+  .paper-sheet {
+    background: var(--paper);
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+  }
+  .goethe-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #1a202c;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+  }
+  .goethe-header .left { font-size: 1.2rem; font-weight: bold; }
+  .goethe-header .right { text-align: right; font-size: 0.85rem; letter-spacing: 1px; }
+
+  .section-banner {
+    background: #2d3748;
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 4px;
+    margin: 24px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .instruction-box {
+    background: #edf2f7;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  /* Authentic Retro Browser / Email / Notice Boxes */
+  .retro-window {
+    border: 2px solid #4a5568;
+    background: #fff;
+    margin: 16px 0;
+    box-shadow: 3px 3px 0px #a0aec0;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .retro-toolbar {
+    background: #e2e8f0;
+    border-bottom: 1px solid #4a5568;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+  }
+  .retro-url {
+    background: #fff;
+    border: 1px solid #718096;
+    padding: 3px 8px;
+    flex: 1;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  .retro-body {
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .letter-box {
+    border: 1px solid #718096;
+    background: #fff;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    position: relative;
+  }
+  .notice-sign {
+    border: 3px solid #1a202c;
+    outline: 1px solid #1a202c;
+    outline-offset: -6px;
+    background: #fff;
+    padding: 18px 22px;
+    margin: 12px 0 18px;
+    text-align: center;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    max-width: 520px;
+  }
+  .notice-left {
+    text-align: left;
+    font-family: Georgia, serif;
+    font-weight: normal;
+  }
+
+  /* Two-column Browser Comparison (Lesen Teil 2) */
+  .dual-browser {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 12px 0;
+  }
+  @media (max-width: 700px) {
+    .dual-browser { grid-template-columns: 1fr; }
+  }
+
+  /* Question Blocks */
+  .q-block {
+    background: #fff;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .q-block.example {
+    background: #f7fafc;
+    border-style: dashed;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+  }
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .opt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #cbd5e0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #fff;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .opt-label:hover { border-color: var(--secondary); background: #ebf8ff; }
+  .opt-label input[type="radio"] { accent-color: var(--primary); width: 16px; height: 16px; }
+  .opt-label.selected {
+    border-color: var(--primary);
+    background: #ebf8ff;
+    color: var(--primary);
+  }
+  .example-crossed {
+    text-decoration: line-through;
+    background: #e2e8f0;
+    border-color: #4a5568;
+    cursor: default;
+  }
+
+  /* Hören Teil 1 Picture Grid */
+  .pic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 14px 0;
+  }
+  @media (max-width: 650px) {
+    .pic-grid { grid-template-columns: 1fr; }
+  }
+  .pic-card {
+    border: 2px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pic-card:hover { border-color: var(--secondary); }
+  .pic-card.selected { border-color: var(--primary); background: #ebf8ff; }
+  .pic-card svg { width: 110px; height: 110px; margin: 0 auto 8px; display: block; }
+
+  /* Schreiben Form & Email */
+  .form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #fff;
+  }
+  .form-table th, .form-table td {
+    border: 1px solid #4a5568;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .form-table th {
+    background: #edf2f7;
+    width: 35%;
+  }
+  .form-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #718096;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  .email-editor {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 2px solid #718096;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .word-counter {
+    text-align: right;
+    font-size: 0.88rem;
+    color: #4a5568;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* Report Card */
+  .report-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    border-top: 8px solid var(--success);
+  }
+  .score-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .score-box {
+    background: #f7fafc;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .score-box.total {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .score-box .num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: block;
+  }
+  .score-box .lbl {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+  }
+  .review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 24px;
+    font-size: 0.95rem;
+  }
+  .review-table th, .review-table td {
+    border: 1px solid #cbd5e0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .review-table th { background: #edf2f7; }
+  .badge-ok { background: #c6f6d5; color: #22543d; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  .badge-no { background: #fed7d7; color: #742a2a; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+
+  .hidden { display: none !important; }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">GOETHE A1</span>
+    <h1>German Test</h1>
+  </div>
+  <div class="header-info">
+    <div id="headerStudentName" class="student-tag hidden">Kandidat: —</div>
+    <div id="timerDisplay" class="timer-box">
+      <span>⏱</span>
+      <span id="timerText">Bereit</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SCREEN 0: START SCREEN -->
+  <div id="screenStart" class="start-card">
+    <h2>Start Deutsch 1 — Modelltest</h2>
+    <p class="sub">Übungssatz 01 • Vollständige Prüfungssimulation</p>
+
+    <div class="exam-structure">
+      <div><strong>1. Lesen (Reading)</strong> <span>35 Minuten (15 Fragen)</span></div>
+      <div><strong>2. Schreiben (Writing)</strong> <span>20 Minuten (Teil 1 + Teil 2)</span></div>
+      <div><strong>3. Hören (Listening)</strong> <span>20 Minuten (15 Fragen)</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="studentNameInput">Vollständiger Name des Teilnehmers / Student Name *</label>
+      <input type="text" id="studentNameInput" placeholder="z. B. Jatin Dahiya" autocomplete="off">
+    </div>
+
+    <button class="btn" onclick="startExam()">▶ Test starten (Start Test)</button>
+  </div>
+
+  <!-- PROGRESS BAR (VISIBLE DURING EXAM) -->
+  <div id="examStepper" class="stepper hidden">
+    <div id="step1" class="step active">1. Lesen (35 Min)</div>
+    <div id="step2" class="step">2. Schreiben (20 Min)</div>
+    <div id="step3" class="step">3. Hören (20 Min)</div>
+    <div id="step4" class="step">4. Ergebnis</div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 1: LESEN (35 MINUTES)                              -->
+  <!-- ========================================================= -->
+  <div id="moduleLesen" class="hidden">
+    <div class="paper-sheet">
+      <div class="goethe-header">
+        <div class="left">Start Deutsch 1 — Übungssatz 01</div>
+        <div class="right">GOETHE-INSTITUT<br>Kandidatenblätter • Lesen</div>
+      </div>
+
+      <!-- LESEN TEIL 1 -->
+      <div class="section-banner">
+        <span>Lesen — Teil 1</span>
+        <span>Aufgaben 1 bis 5</span>
+      </div>
+      <div class="instruction-box">
+        Lesen Sie die beiden Texte und die Aufgaben 1 bis 5. Kreuzen Sie an: <strong>Richtig</strong> oder <strong>Falsch</strong>.
+      </div>
+
+      <!-- Beispiel 0 -->
+      <div class="q-block example">
+        <div class="q-title"><span class="q-num">0</span> <span><em>Beispiel:</em> Renate ist nächste Woche in Weimar.</span></div>
+        <div class="options-row">
+          <span class="opt-label example-crossed">Richtig</span>
+          <span class="opt-label">Falsch</span>
+        </div>
+      </div>
+
+      <!-- Email Text for Q1-Q2 -->
+      <div class="retro-window">
+        <div class="retro-toolbar">
+          <span>⬅ Zurück</span> <span>➡ Vorwärts</span> <span>🏠 Startseite</span> <span>🔍 Suchen</span>
+        </div>
+        <div class="retro-toolbar">
+          <strong>Betreff:</strong>
+          <div class="retro-url">Hallo!</div>
+        </div>
+        <div class="retro-body">
+          Liebe Nora,<br><br>
+          ich bin nächste Woche drei Tage – von Montag bis Mittwoch – in Weimar. Ich muss viel arbeiten, habe viele Termine. Aber am Dienstag ab 18.00 Uhr habe ich Zeit. Können wir uns dann sehen? Ich wohne im Hotel „Drei Kronen“ in der Parkstraße. Das Hotel hat ein sehr gutes Restaurant. Wir können dorthin gehen. Was denkst du? Ich freue mich auf dich!<br><br>
+          Alles Liebe<br>
+          Renate
+        </div>
+      </div>
+
+      <div class="q-block" data-q="L1">
+        <div class="q-title"><span class="q-num">1</span> <span>Renate macht in Weimar Urlaub.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L1" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L1" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="L2">
+        <div class="q-title"><span class="q-num">2</span> <span>Sie möchte am Abend mit Nora zusammen essen.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L2" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L2" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- Letter Text for Q3-Q5 -->
+      <div class="letter-box">
+        <h3 style="font-style: italic; margin-bottom: 12px;">Liebe Sportsfreunde vom Verein 1896,</h3>
+        <p style="margin-bottom: 12px;">auch dieses Jahr wollen wir wieder unseren Sommerausflug machen. Wir fahren mit dem Bus an den Dümmer See. Dort wollen wir wandern und in einem netten Restaurant zu Mittag essen.</p>
+        <p style="margin-bottom: 12px;">Abfahrt ist am 27. Juni um 9 Uhr vor dem Vereinshaus. Die Busfahrt kostet 10 Euro pro Person; das Essen und die Getränke zahlt jeder allein.</p>
+        <p style="margin-bottom: 12px;">Liebe Freunde, bitte meldet euch bald an!</p>
+        <p>Bis dann<br>Heinz Paschke</p>
+      </div>
+
+      <div class="q-block" data-q="L3">
+        <div class="q-title"><span class="q-num">3</span> <span>Die Sportsfreunde machen jeden Sommer einen Ausflug.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L3" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L3" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="L4">
+        <div class="q-title"><span class="q-num">4</span> <span>Der Bus wartet vor dem Vereinshaus.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L4" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L4" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="L5">
+        <div class="q-title"><span class="q-num">5</span> <span>Für die Fahrt und das Essen bezahlt jeder 10 Euro.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L5" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L5" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- LESEN TEIL 2 -->
+      <div class="section-banner">
+        <span>Lesen — Teil 2</span>
+        <span>Aufgaben 6 bis 10</span>
+      </div>
+      <div class="instruction-box">
+        Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Kreuzen Sie an: <strong>a</strong> oder <strong>b</strong>.
+      </div>
+
+      <!-- Beispiel 0 -->
+      <div class="q-block example">
+        <div class="q-title"><span class="q-num">0</span> <span><em>Beispiel:</em> Sie wollen wissen: Regnet es in Deutschland?</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.openair.de</div></div>
+            <div class="retro-body">Open-Air-Konzert am 30.5. findet bei Regen in der Stadthalle statt.</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.dwd.de</div></div>
+            <div class="retro-body"><strong>Deutscher Wetterdienst</strong><br>Wetter und Klima<br>► Wetter aktuell • Warnungen • Umweltinfos • Klimadaten</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <span class="opt-label">a) www.openair.de</span>
+          <span class="opt-label example-crossed">b) www.dwd.de</span>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-block" data-q="L6">
+        <div class="q-title"><span class="q-num">6</span> <span>Sie studieren in Frankfurt und möchten eine Wohnung mieten.</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.goetheuni-frankfurt.de</div></div>
+            <div class="retro-body"><strong>Wohnen in Frankfurt</strong><br>– Wohngemeinschaften<br>– Plätze im Studentenwohnheim<br>– Ein- und Zwei-Zimmer-Wohnungen</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.agentur-spiess.com</div></div>
+            <div class="retro-body"><strong>AGENTUR-SPIESS</strong><br>Wir finden für Sie ein neues Zuhause.<br>Günstige Kaufangebote:<br>– Häuser – Wohnungen – Apartments</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L6" value="a"> a) www.goetheuni-frankfurt.de</label>
+          <label class="opt-label"><input type="radio" name="L6" value="b"> b) www.agentur-spiess.com</label>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="q-block" data-q="L7">
+        <div class="q-title"><span class="q-num">7</span> <span>Sie möchten wissen: Wie kommt man vom Hamburger Bahnhof zum Hamburger Flughafen?</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.flughafen-service.de</div></div>
+            <div class="retro-body"><strong>Flughafen Hamburg</strong><br>Unsere Service-Leistungen:<br>Flughafenhotel • Restaurants<br>Einkaufen / Banken / Geldwechsel<br>Besucherführungen</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.hh-flughafen.de</div></div>
+            <div class="retro-body">• Abflug • Ankunft • Parken<br>• <strong>Flughafenbus</strong><br>► Hamburg Hauptbahnhof<br>► Hamburg Altona</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L7" value="a"> a) www.flughafen-service.de</label>
+          <label class="opt-label"><input type="radio" name="L7" value="b"> b) www.hh-flughafen.de</label>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="q-block" data-q="L8">
+        <div class="q-title"><span class="q-num">8</span> <span>Sie suchen ein Angebot für Ihre Urlaubsreise.</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.travel-münchen.de</div></div>
+            <div class="retro-body">Der Reiseladen bietet an:<br>Heute Abend aktuell: <em>Meine schönste Reise</em> – unsere Mitarbeiter erzählen von ihren Expeditionen! Um 20 Uhr im Laden.</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.lastminute.de</div></div>
+            <div class="retro-body">Spanien, Abflug 27.8. ab Hannover<br>Hotel Soller, 370,- Euro/Woche mit Halbpension<br>Türkei, Abflug 28.8. ab Hamburg<br>Club Side, 465,- Euro/Woche</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L8" value="a"> a) www.travel-münchen.de</label>
+          <label class="opt-label"><input type="radio" name="L8" value="b"> b) www.lastminute.de</label>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="q-block" data-q="L9">
+        <div class="q-title"><span class="q-num">9</span> <span>Sie suchen eine Wohnung für Ihren Urlaub.</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.st.peter-ording.de/mietwohnungen</div></div>
+            <div class="retro-body">Schöne 3-Zimmerwohnung im Zentrum von St. Peter Ording<br>5 Minuten zum Meer.<br>450 € kalt + Nebenkosten<br>Keine Küche.</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.ferienandernordsee.de</div></div>
+            <div class="retro-body">Ferienhäuser und -wohnungen<br>Alle Größen • Das ganze Jahr<br>Auch auf den Inseln:<br>Sylt, Juist, Amrum, Langeoog</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L9" value="a"> a) www.st.peter.ording.de/mietwohnungen</label>
+          <label class="opt-label"><input type="radio" name="L9" value="b"> b) www.ferienandernordsee.de</label>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="q-block" data-q="L10">
+        <div class="q-title"><span class="q-num">10</span> <span>Sie arbeiten in Deutschland. In Ihrer Freizeit möchten Sie Fußball spielen.</span></div>
+        <div class="dual-browser">
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.goal.de</div></div>
+            <div class="retro-body">Aktuelle Informationen aus der Welt des Fußballs. Hier finden Sie alles über die Spiele, die Fußballstars, die Ergebnisse, die Mannschaften.</div>
+          </div>
+          <div class="retro-window">
+            <div class="retro-toolbar"><div class="retro-url">www.vereinssport.de</div></div>
+            <div class="retro-body">Welcher Verein für meinen Sport? Klicken Sie an:<br>► Tennis / Squash • Leichtathletik<br>► Radsport • Fußball / Basketball<br>► Schwimmen / Wasserball</div>
+          </div>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L10" value="a"> a) www.goal.de</label>
+          <label class="opt-label"><input type="radio" name="L10" value="b"> b) www.vereinssport.de</label>
+        </div>
+      </div>
+
+      <!-- LESEN TEIL 3 -->
+      <div class="section-banner">
+        <span>Lesen — Teil 3</span>
+        <span>Aufgaben 11 bis 15</span>
+      </div>
+      <div class="instruction-box">
+        Lesen Sie die Texte und die Aufgaben 11 bis 15. Kreuzen Sie an: <strong>Richtig</strong> oder <strong>Falsch</strong>.
+      </div>
+
+      <!-- Beispiel 0 -->
+      <div class="q-block example">
+        <div class="q-title"><span class="q-num">0</span> <span><em>Beispiel (An der Tür der Sprachschule):</em> Zum Deutschlernen gehen Sie in die Beethovenstraße 23.</span></div>
+        <div class="notice-sign">
+          SPRACHZENTRUM<br>Das Sprachzentrum ist umgezogen.<br>Sie finden uns jetzt in der Beethovenstr. 23
+        </div>
+        <div class="options-row">
+          <span class="opt-label example-crossed">Richtig</span>
+          <span class="opt-label">Falsch</span>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="q-block" data-q="L11">
+        <div class="q-title"><span class="q-num">11</span> <span><em>Am Fahrkartenautomaten:</em> Am Samstag können Sie und Ihre Freunde mit dem Ticket für 29 Euro fahren.</span></div>
+        <div class="notice-sign notice-left">
+          <strong>Bayern-Ticket:</strong><br>
+          Ein Tag. Fünf Personen. 29 Euro.<br>
+          Montag und Freitag ab 9 Uhr,<br>
+          am Wochenende von 6 bis 24 Uhr.
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L11" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L11" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="q-block" data-q="L12">
+        <div class="q-title"><span class="q-num">12</span> <span><em>Im Hotelzimmer:</em> Nach 22 Uhr kommen Sie nicht mehr ins Hotel.</span></div>
+        <div class="notice-sign notice-left">
+          Liebe Gäste,<br>
+          ab 21 Uhr ist die Haustür geschlossen.<br>
+          Bitte nehmen Sie Ihren Zimmerschlüssel mit,<br>
+          er ist auch der Hausschlüssel!
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L12" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L12" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="q-block" data-q="L13">
+        <div class="q-title"><span class="q-num">13</span> <span><em>Eingang Restaurant:</em> Am Sonntagmittag können Sie in diesem Restaurant essen.</span></div>
+        <div class="notice-sign notice-left">
+          Wir haben für Sie täglich<br>
+          von 11.30 bis 15.00 Uhr und<br>
+          von 18.00 bis 22.00 Uhr<br>
+          geöffnet, auch am Wochenende<br>
+          und an Feiertagen.
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L13" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L13" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="q-block" data-q="L14">
+        <div class="q-title"><span class="q-num">14</span> <span><em>Im Kultur-Verein:</em> Man kann diesen Samstagabend einen Film sehen.</span></div>
+        <div class="notice-sign notice-left">
+          Ab sofort:<br>
+          Jeden Samstag um 20 Uhr Filmabend!<br>
+          Am 3.5. „Im Juli“ von Fatih Akin.<br>
+          Eintritt 2 Euro.
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L14" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L14" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="q-block" data-q="L15">
+        <div class="q-title"><span class="q-num">15</span> <span><em>Im Bahnhof:</em> Fahrkarten können Sie an allen Schaltern bekommen.</span></div>
+        <div class="notice-sign notice-left">
+          <strong>Kartenverkauf an Schalter 1 bis 3.</strong><br><br>
+          <strong>Informationen an Schalter 4.</strong>
+        </div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="L15" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="L15" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <span style="color:#4a5568; font-size:0.9rem;">Bitte prüfen Sie alle 15 Antworten vor dem Weitergehen.</span>
+        <button class="btn" onclick="goToSchreiben()">Weiter zu Schreiben ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 2: SCHREIBEN (20 MINUTES)                          -->
+  <!-- ========================================================= -->
+  <div id="moduleSchreiben" class="hidden">
+    <div class="paper-sheet">
+      <div class="goethe-header">
+        <div class="left">Start Deutsch 1 — Übungssatz 01</div>
+        <div class="right">GOETHE-INSTITUT<br>Kandidatenblätter • Schreiben</div>
+      </div>
+
+      <!-- SCHREIBEN TEIL 1 -->
+      <div class="section-banner">
+        <span>Schreiben — Teil 1</span>
+        <span>Formular ausfüllen (5 Punkte)</span>
+      </div>
+      <div class="instruction-box">
+        Ihre Freundin <strong>Yvonne Legrand</strong> aus Frankreich, geboren am <strong>17.4.1993 in Lyon</strong>, möchte vom <strong>1. bis zum 28. August</strong> einen Deutschkurs in Deutschland besuchen. Sie hat schon <strong>sechs Monate</strong> Deutsch gelernt. Sie hat <strong>am Vormittag</strong> Zeit. In der Schule hat sie <strong>Englisch</strong> gelernt.<br><br>
+        Helfen Sie Ihrer Freundin und schreiben Sie die fünf fehlenden Informationen in das Formular.
+      </div>
+
+      <table class="form-table">
+        <thead>
+          <tr><th colspan="3" style="text-align:center; font-size:1.1rem; background:#2d3748; color:#fff;">Sprachenschule LIGA — Anmeldung</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Familienname:</th>
+            <td><strong>Legrand</strong></td>
+            <td style="width:60px; text-align:center;">(0)</td>
+          </tr>
+          <tr>
+            <th>Vorname:</th>
+            <td><strong>Yvonne</strong></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Geburtsdatum:</th>
+            <td><strong>17.4.1993</strong></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Geburtsort:</th>
+            <td><input type="text" id="S1_1" class="form-input" placeholder="Lösung (1) eingeben..."></td>
+            <td style="text-align:center; font-weight:bold;">(1)</td>
+          </tr>
+          <tr>
+            <th>Muttersprache:</th>
+            <td><strong>Französisch</strong></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Andere Sprachen:</th>
+            <td><input type="text" id="S1_2" class="form-input" placeholder="Lösung (2) eingeben..."></td>
+            <td style="text-align:center; font-weight:bold;">(2)</td>
+          </tr>
+          <tr>
+            <th>Schon Deutsch gelernt?</th>
+            <td>☑ ja &nbsp;&nbsp;&nbsp; ☐ nein</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Wie lange?</th>
+            <td><input type="text" id="S1_3" class="form-input" placeholder="Lösung (3) eingeben..."></td>
+            <td style="text-align:center; font-weight:bold;">(3)</td>
+          </tr>
+          <tr>
+            <th>Kurstermin:</th>
+            <td><input type="text" id="S1_4" class="form-input" placeholder="Lösung (4) eingeben..."></td>
+            <td style="text-align:center; font-weight:bold;">(4)</td>
+          </tr>
+          <tr>
+            <th>Kurszeit:</th>
+            <td>
+              <label style="display:block; margin-bottom:6px; cursor:pointer;"><input type="radio" name="S1_5" value="9-12"> von 9–12 Uhr</label>
+              <label style="display:block; margin-bottom:6px; cursor:pointer;"><input type="radio" name="S1_5" value="13-16"> von 13–16 Uhr</label>
+              <label style="display:block; cursor:pointer;"><input type="radio" name="S1_5" value="17-20"> von 17–20 Uhr</label>
+            </td>
+            <td style="text-align:center; font-weight:bold;">(5)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SCHREIBEN TEIL 2 -->
+      <div class="section-banner">
+        <span>Schreiben — Teil 2</span>
+        <span>Kurzer Text / E-Mail (10 Punkte)</span>
+      </div>
+      <div class="instruction-box">
+        Sie möchten Ihren Geburtstag feiern und Ihre Freundin Anna einladen.<br>
+        Schreiben Sie Anna eine E-Mail:
+        <ul style="margin: 8px 0 8px 22px;">
+          <li>Warum schreiben Sie?</li>
+          <li>Sagen Sie: Wann und wo feiern Sie?</li>
+          <li>Fragen Sie: kommen?</li>
+        </ul>
+        Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Schreiben Sie auch eine Anrede und einen Gruß.
+      </div>
+
+      <textarea id="S2_email" class="email-editor" placeholder="Liebe Anna,&#10;&#10;...&#10;&#10;Viele Grüße&#10;..." oninput="updateWordCount()"></textarea>
+      <div id="wordCounter" class="word-counter">Wörter: 0 (Ziel: ca. 30 Wörter)</div>
+
+      <div class="nav-footer">
+        <span style="color:#4a5568; font-size:0.9rem;">KI-Bewertung prüft automatisch Formular & E-Mail.</span>
+        <button class="btn" onclick="goToHoeren()">Weiter zu Hören ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 3: HÖREN (20 MINUTES)                              -->
+  <!-- ========================================================= -->
+  <div id="moduleHoeren" class="hidden">
+    <div class="paper-sheet">
+      <div class="goethe-header">
+        <div class="left">Start Deutsch 1 — Übungssatz 01</div>
+        <div class="right">GOETHE-INSTITUT<br>Kandidatenblätter • Hören</div>
+      </div>
+
+      <div class="instruction-box" style="background:#ebf8ff; border-color:#2b6cb0;">
+        🎧 <strong>Hinweis:</strong> Der Prüfer / Lehrer spielt die Audio-Aufnahme ab. Lesen Sie zuerst die Aufgabe, hören Sie dann den Text und kreuzen Sie die richtige Lösung an.
+      </div>
+
+      <!-- HÖREN TEIL 1 -->
+      <div class="section-banner">
+        <span>Hören — Teil 1</span>
+        <span>Aufgaben 1 bis 6 (Text zweimal hören)</span>
+      </div>
+      <div class="instruction-box">
+        Was ist richtig? Kreuzen Sie an: <strong>a</strong>, <strong>b</strong> oder <strong>c</strong>. Sie hören jeden Text zweimal.
+      </div>
+
+      <!-- Beispiel 0 -->
+      <div class="q-block example">
+        <div class="q-title"><span class="q-num">0</span> <span><em>Beispiel:</em> Welche Zimmernummer hat Herr Schneider?</span></div>
+        <div class="pic-grid">
+          <div class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#999" stroke="#000" stroke-width="6"/><rect x="24" y="34" width="72" height="52" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="70" font-size="30" font-weight="bold" text-anchor="middle" font-family="Arial">2</text></svg>
+            <div><strong>a)</strong> Zimmer 2.</div>
+          </div>
+          <div class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#999" stroke="#000" stroke-width="6"/><rect x="24" y="34" width="72" height="52" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="70" font-size="26" font-weight="bold" text-anchor="middle" font-family="Arial">245</text></svg>
+            <div><strong>b)</strong> Zimmer 245.</div>
+          </div>
+          <div class="pic-card" style="background:#e2e8f0; border-color:#4a5568;">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#999" stroke="#000" stroke-width="6"/><rect x="24" y="34" width="72" height="52" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="70" font-size="26" font-weight="bold" text-anchor="middle" font-family="Arial">254</text></svg>
+            <div style="text-decoration:line-through;"><strong>c)</strong> Zimmer 254.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H1 -->
+      <div class="q-block" data-q="H1">
+        <div class="q-title"><span class="q-num">1</span> <span>Wo gibt es Kleidung für Kinder?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#888" stroke="#000" stroke-width="6"/><rect x="22" y="32" width="76" height="56" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="68" font-size="20" font-weight="bold" text-anchor="middle" font-family="Arial">1.Stock</text></svg>
+            <input type="radio" name="H1" value="a"> <strong>a)</strong> Im 1. Stock.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#888" stroke="#000" stroke-width="6"/><rect x="22" y="32" width="76" height="56" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="68" font-size="20" font-weight="bold" text-anchor="middle" font-family="Arial">2.Stock</text></svg>
+            <input type="radio" name="H1" value="b"> <strong>b)</strong> Im 2. Stock.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#888" stroke="#000" stroke-width="6"/><rect x="22" y="32" width="76" height="56" fill="#fff" stroke="#000" stroke-width="3"/><text x="60" y="68" font-size="20" font-weight="bold" text-anchor="middle" font-family="Arial">4.Stock</text></svg>
+            <input type="radio" name="H1" value="c"> <strong>c)</strong> Im 4. Stock.
+          </label>
+        </div>
+      </div>
+
+      <!-- H2 -->
+      <div class="q-block" data-q="H2">
+        <div class="q-title"><span class="q-num">2</span> <span>Was bestellt die Dame?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#aaa" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#000" stroke-width="4"/><ellipse cx="62" cy="54" rx="20" ry="15" fill="#777" stroke="#000" stroke-width="3"/><path d="M42 50 L25 42 L28 52 L24 58 L42 58 Z" fill="#777" stroke="#000" stroke-width="3"/><rect x="52" y="74" width="18" height="5" fill="#888" stroke="#000" stroke-width="1.5"/></svg>
+            <input type="radio" name="H2" value="a"> <strong>a)</strong> Hähnchen.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#aaa" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#000" stroke-width="4"/><path d="M22 68 Q55 42 90 56 L102 48 L98 72 L88 66 Q55 82 22 68 Z" fill="#777" stroke="#000" stroke-width="3"/><circle cx="34" cy="63" r="3" fill="#fff"/><path d="M48 34 L68 34 L58 44 Z" fill="#ccc" stroke="#000" stroke-width="2"/></svg>
+            <input type="radio" name="H2" value="b"> <strong>b)</strong> Fisch.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#aaa" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#000" stroke-width="4"/><circle cx="52" cy="54" r="14" fill="#888" stroke="#000" stroke-width="2.5"/><circle cx="70" cy="62" r="14" fill="#777" stroke="#000" stroke-width="2.5"/><circle cx="58" cy="70" r="12" fill="#999" stroke="#000" stroke-width="2.5"/><circle cx="55" cy="48" r="5" fill="#333"/><circle cx="72" cy="66" r="5" fill="#333"/></svg>
+            <input type="radio" name="H2" value="c"> <strong>c)</strong> Salat.
+          </label>
+        </div>
+      </div>
+
+      <!-- H3 -->
+      <div class="q-block" data-q="H3">
+        <div class="q-title"><span class="q-num">3</span> <span>Wie lange hat das Museum am Mittwoch geöffnet?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#000" stroke-width="8"/><line x1="60" y1="60" x2="60" y2="26" stroke="#000" stroke-width="6"/><line x1="60" y1="60" x2="86" y2="60" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="6" fill="#000"/></svg>
+            <input type="radio" name="H3" value="a"> <strong>a)</strong> Bis 15 Uhr.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#000" stroke-width="8"/><line x1="60" y1="60" x2="60" y2="26" stroke="#000" stroke-width="6"/><line x1="60" y1="60" x2="60" y2="88" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="6" fill="#000"/></svg>
+            <input type="radio" name="H3" value="b"> <strong>b)</strong> Bis 18 Uhr.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#000" stroke-width="8"/><line x1="60" y1="60" x2="60" y2="26" stroke="#000" stroke-width="6"/><line x1="60" y1="60" x2="38" y2="46" stroke="#000" stroke-width="6"/><circle cx="60" cy="60" r="6" fill="#000"/></svg>
+            <input type="radio" name="H3" value="c"> <strong>c)</strong> Bis 22 Uhr.
+          </label>
+        </div>
+      </div>
+
+      <!-- H4 -->
+      <div class="q-block" data-q="H4">
+        <div class="q-title"><span class="q-num">4</span> <span>Welchen Sport empfiehlt der Arzt?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ccc" stroke="#000" stroke-width="6"/><circle cx="38" cy="82" r="14" fill="none" stroke="#000" stroke-width="4"/><circle cx="84" cy="82" r="14" fill="none" stroke="#000" stroke-width="4"/><path d="M38 82 L56 60 L76 60 L84 82 M56 60 L50 42" stroke="#000" stroke-width="4" fill="none"/><circle cx="52" cy="32" r="7" fill="#444"/></svg>
+            <input type="radio" name="H4" value="a"> <strong>a)</strong> Fahrrad fahren.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ccc" stroke="#000" stroke-width="6"/><circle cx="52" cy="30" r="7" fill="#333"/><path d="M52 38 L52 64 L38 88 M52 64 L68 82 M52 46 L34 52" stroke="#000" stroke-width="5" fill="none"/><circle cx="78" cy="86" r="9" fill="#fff" stroke="#000" stroke-width="3"/></svg>
+            <input type="radio" name="H4" value="b"> <strong>b)</strong> Fußball.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ccc" stroke="#000" stroke-width="6"/><circle cx="54" cy="30" r="7" fill="#333"/><path d="M54 38 L50 64 L32 86 M50 64 L74 84 M54 46 L36 44 M54 46 L72 56" stroke="#000" stroke-width="5" fill="none"/></svg>
+            <input type="radio" name="H4" value="c"> <strong>c)</strong> Laufen.
+          </label>
+        </div>
+      </div>
+
+      <!-- H5 -->
+      <div class="q-block" data-q="H5">
+        <div class="q-title"><span class="q-num">5</span> <span>Wo macht Familie Bauer Urlaub?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ddd" stroke="#000" stroke-width="6"/><path d="M28 54 Q60 20 92 44 Z" fill="#666" stroke="#000" stroke-width="3"/><line x1="60" y1="38" x2="48" y2="92" stroke="#000" stroke-width="4"/><line x1="14" y1="86" x2="106" y2="86" stroke="#777" stroke-width="4"/></svg>
+            <input type="radio" name="H5" value="a"> <strong>a)</strong> Am Meer.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ddd" stroke="#000" stroke-width="6"/><circle cx="36" cy="46" r="7" fill="#333"/><rect x="28" y="54" width="16" height="32" fill="#666"/><circle cx="58" cy="42" r="8" fill="#333"/><rect x="48" y="51" width="20" height="35" fill="#444"/><circle cx="82" cy="46" r="7" fill="#333"/><rect x="74" y="54" width="16" height="32" fill="#777"/></svg>
+            <input type="radio" name="H5" value="b"> <strong>b)</strong> Bei Verwandten.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="14" fill="#ddd" stroke="#000" stroke-width="6"/><polygon points="60,28 24,58 96,58" fill="#777" stroke="#000" stroke-width="3"/><rect x="32" y="58" width="56" height="34" fill="#fff" stroke="#000" stroke-width="3"/><rect x="54" y="72" width="12" height="20" fill="#888" stroke="#000" stroke-width="2"/></svg>
+            <input type="radio" name="H5" value="c"> <strong>c)</strong> Zu Hause.
+          </label>
+        </div>
+      </div>
+
+      <!-- H6 -->
+      <div class="q-block" data-q="H6">
+        <div class="q-title"><span class="q-num">6</span> <span>Wie lange dauert der Flug nach München?</span></div>
+        <div class="pic-grid">
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#bbb" stroke="#000" stroke-width="8"/><path d="M60 60 L60 22 A38 38 0 0 1 60 98 Z" fill="#fff"/><circle cx="60" cy="60" r="46" fill="none" stroke="#000" stroke-width="8"/></svg>
+            <input type="radio" name="H6" value="a"> <strong>a)</strong> 30 Minuten.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#bbb" stroke="#000" stroke-width="8"/><path d="M60 60 L60 22 A38 38 0 1 1 22 60 Z" fill="#fff"/><circle cx="60" cy="60" r="46" fill="none" stroke="#000" stroke-width="8"/></svg>
+            <input type="radio" name="H6" value="b"> <strong>b)</strong> 45 Minuten.
+          </label>
+          <label class="pic-card">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#bbb" stroke="#000" stroke-width="8"/><path d="M60 60 L60 22 A38 38 0 1 1 32 34 Z" fill="#fff"/><circle cx="60" cy="60" r="46" fill="none" stroke="#000" stroke-width="8"/></svg>
+            <input type="radio" name="H6" value="c"> <strong>c)</strong> 50 Minuten.
+          </label>
+        </div>
+      </div>
+
+      <!-- HÖREN TEIL 2 -->
+      <div class="section-banner">
+        <span>Hören — Teil 2</span>
+        <span>Aufgaben 7 bis 10 (Text einmal hören)</span>
+      </div>
+      <div class="instruction-box">
+        Kreuzen Sie an: <strong>Richtig</strong> oder <strong>Falsch</strong>. Sie hören jeden Text einmal.
+      </div>
+
+      <div class="q-block example">
+        <div class="q-title"><span class="q-num">0</span> <span><em>Beispiel:</em> Frau Gundlach soll zur Information in Halle C kommen.</span></div>
+        <div class="options-row">
+          <span class="opt-label example-crossed">Richtig</span>
+          <span class="opt-label">Falsch</span>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H7">
+        <div class="q-title"><span class="q-num">7</span> <span>Die Fahrgäste sollen im Zug bleiben.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H7" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="H7" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H8">
+        <div class="q-title"><span class="q-num">8</span> <span>Fluggäste nach Rom sollen zu Ausgang A7 kommen.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H8" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="H8" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H9">
+        <div class="q-title"><span class="q-num">9</span> <span>Die Urlauber sollen um vier Uhr am Bus sein.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H9" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="H9" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H10">
+        <div class="q-title"><span class="q-num">10</span> <span>Der Vater von Mario soll sofort zur Information gehen.</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H10" value="Richtig"> Richtig</label>
+          <label class="opt-label"><input type="radio" name="H10" value="Falsch"> Falsch</label>
+        </div>
+      </div>
+
+      <!-- HÖREN TEIL 3 -->
+      <div class="section-banner">
+        <span>Hören — Teil 3</span>
+        <span>Aufgaben 11 bis 15 (Text zweimal hören)</span>
+      </div>
+      <div class="instruction-box">
+        Was ist richtig? Kreuzen Sie an: <strong>a</strong>, <strong>b</strong> oder <strong>c</strong>. Sie hören jeden Text zweimal.
+      </div>
+
+      <div class="q-block" data-q="H11">
+        <div class="q-title"><span class="q-num">11</span> <span>Wann soll Frau Krause anrufen?</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H11" value="a"> a) Vor 13 Uhr.</label>
+          <label class="opt-label"><input type="radio" name="H11" value="b"> b) Zwischen 13 und 18 Uhr.</label>
+          <label class="opt-label"><input type="radio" name="H11" value="c"> c) Zwischen 18 und 19 Uhr.</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H12">
+        <div class="q-title"><span class="q-num">12</span> <span>Was möchte Nina heute Abend machen?</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H12" value="a"> a) Einen Film sehen.</label>
+          <label class="opt-label"><input type="radio" name="H12" value="b"> b) Lernen.</label>
+          <label class="opt-label"><input type="radio" name="H12" value="c"> c) Zu Hause bleiben.</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H13">
+        <div class="q-title"><span class="q-num">13</span> <span>Was soll Sarah mitbringen?</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H13" value="a"> a) Ein Deutschbuch.</label>
+          <label class="opt-label"><input type="radio" name="H13" value="b"> b) Ein Wörterbuch.</label>
+          <label class="opt-label"><input type="radio" name="H13" value="c"> c) Eine CD.</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H14">
+        <div class="q-title"><span class="q-num">14</span> <span>Wo wollen sich die Frauen mit Sabine treffen?</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H14" value="a"> a) Beim Konzert.</label>
+          <label class="opt-label"><input type="radio" name="H14" value="b"> b) Im Café.</label>
+          <label class="opt-label"><input type="radio" name="H14" value="c"> c) In der Disco.</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="H15">
+        <div class="q-title"><span class="q-num">15</span> <span>Wann will Herr Heinze Frau Solms treffen?</span></div>
+        <div class="options-row">
+          <label class="opt-label"><input type="radio" name="H15" value="a"> a) Um 12 Uhr.</label>
+          <label class="opt-label"><input type="radio" name="H15" value="b"> b) Um 13 Uhr.</label>
+          <label class="opt-label"><input type="radio" name="H15" value="c"> c) Um 18 Uhr.</label>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <span style="color:#4a5568; font-size:0.9rem;">Nach dem Absenden wird die Report-Datei automatisch heruntergeladen.</span>
+        <button class="btn btn-success" onclick="submitFullExam()">✔ Test abgeben & Auswerten (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 4: REPORT CARD                                     -->
+  <!-- ========================================================= -->
+  <div id="moduleReport" class="hidden">
+    <div class="report-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:2px solid #e2e8f0; padding-bottom:16px;">
+        <div>
+          <h2 style="color:var(--primary); font-size:1.7rem;">German Test — Ergebnisbericht</h2>
+          <p id="repMeta" style="color:#4a5568; font-weight:600; margin-top:4px;"></p>
+        </div>
+        <button class="btn" onclick="downloadReportFile()">⬇ Bericht erneut herunterladen (.txt)</button>
+      </div>
+
+      <div id="scoreHero" class="score-hero"></div>
+
+      <h3 style="color:var(--primary); margin: 20px 0 8px;">1. Lesen — Detailauswertung (15 Punkte)</h3>
+      <table class="review-table" id="tableLesen"></table>
+
+      <h3 style="color:var(--primary); margin: 20px 0 8px;">2. Hören — Detailauswertung (15 Punkte)</h3>
+      <table class="review-table" id="tableHoeren"></table>
+
+      <h3 style="color:var(--primary); margin: 20px 0 8px;">3. Schreiben — KI-Bewertung & Originaltext (15 Punkte)</h3>
+      <div id="schreibenReview"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // 100% VERIFIED ANSWER KEYS (Matches Notebook Key & Official Goethe Start Deutsch 1 Übungssatz 01)
+  const KEY_LESEN = {
+    L1: "Falsch", L2: "Richtig", L3: "Richtig", L4: "Richtig", L5: "Falsch",
+    L6: "a", L7: "b", L8: "b", L9: "b", L10: "b",
+    L11: "Richtig", L12: "Falsch", L13: "Richtig", L14: "Richtig", L15: "Falsch"
+  };
+
+  const KEY_HOEREN = {
+    H1: "b", H2: "c", H3: "a", H4: "a", H5: "b", H6: "c",
+    H7: "Richtig", H8: "Falsch", H9: "Falsch", H10: "Richtig",
+    H11: "b", H12: "a", H13: "b", H14: "c", H15: "b"
+  };
+
+  let studentName = "";
+  let currentStage = "START"; // START, LESEN, SCHREIBEN, HOEREN, REPORT
+  let timerInterval = null;
+  let secondsLeft = 0;
+  let generatedReportText = "";
+
+  // Highlight selected radio options visually
+  document.addEventListener("change", (e) => {
+    if (e.target.type === "radio") {
+      const name = e.target.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
+        const parent = inp.closest(".opt-label, .pic-card");
+        if (parent) parent.classList.toggle("selected", inp.checked);
+      });
+    }
+  });
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function startTimer(minutes, onExpire) {
+    clearInterval(timerInterval);
+    secondsLeft = minutes * 60;
+    const timerBox = document.getElementById("timerDisplay");
+    const timerText = document.getElementById("timerText");
+    timerBox.classList.remove("warning");
+    timerText.textContent = formatTime(secondsLeft);
+
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      timerText.textContent = formatTime(secondsLeft);
+      if (secondsLeft <= 120) {
+        timerBox.classList.add("warning");
+      }
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        onExpire();
+      }
+    }, 1000);
+  }
+
+  function startExam() {
+    const inp = document.getElementById("studentNameInput").value.trim();
+    if (!inp) {
+      alert("Bitte geben Sie zuerst Ihren Namen ein! / Please enter your name first.");
+      document.getElementById("studentNameInput").focus();
+      return;
+    }
+    studentName = inp;
+    document.getElementById("headerStudentName").textContent = `Kandidat: ${studentName}`;
+    document.getElementById("headerStudentName").classList.remove("hidden");
+
+    document.getElementById("screenStart").classList.add("hidden");
+    document.getElementById("examStepper").classList.remove("hidden");
+    document.getElementById("moduleLesen").classList.remove("hidden");
+
+    currentStage = "LESEN";
+    window.scrollTo(0, 0);
+    // 35 Minutes for Lesen
+    startTimer(35, () => {
+      alert("Die Zeit für Lesen (35 Min.) ist abgelaufen! Weiter zu Schreiben.");
+      goToSchreiben(true);
+    });
+  }
+
+  function goToSchreiben(auto = false) {
+    if (!auto && !confirm("Möchten Sie Lesen abschließen und zu Schreiben wechseln?")) return;
+    document.getElementById("moduleLesen").classList.add("hidden");
+    document.getElementById("moduleSchreiben").classList.remove("hidden");
+
+    document.getElementById("step1").className = "step done";
+    document.getElementById("step1").textContent = "✔ 1. Lesen";
+    document.getElementById("step2").className = "step active";
+
+    currentStage = "SCHREIBEN";
+    window.scrollTo(0, 0);
+    // 20 Minutes for Schreiben
+    startTimer(20, () => {
+      alert("Die Zeit für Schreiben (20 Min.) ist abgelaufen! Weiter zu Hören.");
+      goToHoeren(true);
+    });
+  }
+
+  function goToHoeren(auto = false) {
+    if (!auto && !confirm("Möchten Sie Schreiben abschließen und zu Hören wechseln?")) return;
+    document.getElementById("moduleSchreiben").classList.add("hidden");
+    document.getElementById("moduleHoeren").classList.remove("hidden");
+
+    document.getElementById("step2").className = "step done";
+    document.getElementById("step2").textContent = "✔ 2. Schreiben";
+    document.getElementById("step3").className = "step active";
+
+    currentStage = "HOEREN";
+    window.scrollTo(0, 0);
+    // 20 Minutes for Hören
+    startTimer(20, () => {
+      alert("Die Zeit für Hören (20 Min.) ist abgelaufen! Der Test wird jetzt ausgewertet.");
+      submitFullExam(true);
+    });
+  }
+
+  function updateWordCount() {
+    const txt = document.getElementById("S2_email").value.trim();
+    const words = txt ? txt.split(/\s+/).length : 0;
+    document.getElementById("wordCounter").textContent = `Wörter: ${words} (Ziel: ca. 30 Wörter)`;
+  }
+
+  function getRadioVal(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : "(Keine Antwort)";
+  }
+
+  // AI-Powered Heuristic Evaluator for Schreiben Teil 1 & Teil 2
+  function evaluateSchreiben() {
+    const s1 = document.getElementById("S1_1").value.trim();
+    const s2 = document.getElementById("S1_2").value.trim();
+    const s3 = document.getElementById("S1_3").value.trim();
+    const s4 = document.getElementById("S1_4").value.trim();
+    const s5 = getRadioVal("S1_5");
+
+    const check1 = s1.toLowerCase().includes("lyon");
+    const check2 = s2.toLowerCase().includes("englisch") || s2.toLowerCase().includes("english");
+    const check3 = /(6|sechs)\s*monat/i.test(s3);
+    const check4 = /(1\.?\s*(bis|-|–|zum)\s*28\.?\s*aug|august)/i.test(s4);
+    const check5 = s5 === "9-12";
+
+    const teil1Items = [
+      { num: 1, label: "Geburtsort", user: s1 || "(leer)", expected: "Lyon", ok: check1 },
+      { num: 2, label: "Andere Sprachen", user: s2 || "(leer)", expected: "Englisch", ok: check2 },
+      { num: 3, label: "Wie lange?", user: s3 || "(leer)", expected: "6 Monate / sechs Monate", ok: check3 },
+      { num: 4, label: "Kurstermin", user: s4 || "(leer)", expected: "1. - 28. August", ok: check4 },
+      { num: 5, label: "Kurszeit", user: s5 === "9-12" ? "von 9–12 Uhr" : (s5 === "(Keine Antwort)" ? "(leer)" : s5), expected: "von 9–12 Uhr", ok: check5 }
+    ];
+    const teil1Score = teil1Items.filter(x => x.ok).length;
+
+    // Teil 2 E-Mail AI Grading (Max 10 Points — Official Goethe Start Deutsch 1 Rubric)
+    const rawEmail = document.getElementById("S2_email").value.trim();
+    const lowerEmail = rawEmail.toLowerCase();
+    const words = rawEmail ? rawEmail.split(/\s+/).length : 0;
+
+    let p1_reason = 0; // Warum schreiben Sie? (Geburtstag / Einladung) -> 3 pts
+    let p2_whenWhere = 0; // Wann und wo feiern Sie? -> 3 pts
+    let p3_askCome = 0; // Fragen Sie: kommen? -> 3 pts
+    let p4_comm = 0; // Anrede & Gruß (Kommunikative Gestaltung) -> 1 pt
+    let feedbackNotes = [];
+
+    if (words >= 8) {
+      // Check Point 1: Birthday / Invitation
+      if (/(geburtstag|einlad|feier)/i.test(lowerEmail)) {
+        p1_reason = 3;
+        feedbackNotes.push("✔ Inhaltspunkt 1 (Grund/Geburtstag): Vollständig erfüllt (3/3).");
+      } else {
+        feedbackNotes.push("✘ Inhaltspunkt 1 (Grund/Geburtstag): Nicht klar erwähnt (0/3).");
+      }
+
+      // Check Point 2: When AND Where
+      const hasWhen = /(am\s+(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|\d{1,2}\.)|um\s+\d{1,2}|morgen|nächste|uhr)/i.test(lowerEmail);
+      const hasWhere = /(bei\s+mir|zu\s+hause|im\s+(restaurant|café|garten|park|club|hotel)|in\s+(der|dem|meiner)|adresse|straße)/i.test(lowerEmail);
+      if (hasWhen && hasWhere) {
+        p2_whenWhere = 3;
+        feedbackNotes.push("✔ Inhaltspunkt 2 (Wann & Wo): Beide Angaben vorhanden (3/3).");
+      } else if (hasWhen || hasWhere) {
+        p2_whenWhere = 1.5;
+        feedbackNotes.push("⚠ Inhaltspunkt 2 (Wann & Wo): Nur Zeit ODER Ort angegeben (1.5/3).");
+      } else {
+        feedbackNotes.push("✘ Inhaltspunkt 2 (Wann & Wo): Zeit und Ort fehlen (0/3).");
+      }
+
+      // Check Point 3: Question "kommen?"
+      if (/(kommst\s+du|können\s+wir|kannst\s+du|hast\s+du\s+zeit|kommen\?|\?)/i.test(lowerEmail)) {
+        p3_askCome = 3;
+        feedbackNotes.push("✔ Inhaltspunkt 3 (Frage: kommen?): Klar formuliert (3/3).");
+      } else {
+        feedbackNotes.push("✘ Inhaltspunkt 3 (Frage: kommen?): Keine direkte Frage erkannt (0/3).");
+      }
+
+      // Check Point 4: Greeting & Closing
+      const hasSalutation = /(liebe\s+anna|hallo\s+anna|hi\s+anna)/i.test(lowerEmail);
+      const hasClosing = /(gruß|grüße|bis\s+bald|dein|deine|alles\s+liebe)/i.test(lowerEmail);
+      if (hasSalutation && hasClosing) {
+        p4_comm = 1;
+        feedbackNotes.push("✔ Anrede & Gruß: Passend vorhanden (1/1).");
+      } else if (hasSalutation || hasClosing) {
+        p4_comm = 0.5;
+        feedbackNotes.push("⚠ Anrede & Gruß: Teilweise vorhanden (0.5/1).");
+      } else {
+        feedbackNotes.push("✘ Anrede & Gruß: Fehlen (0/1).");
+      }
+
+      if (words < 18) {
+        feedbackNotes.push(`⚠ Wortanzahl (${words} Wörter) ist etwas kurz (Ziel: ca. 30 Wörter).`);
+      }
+    } else {
+      feedbackNotes.push("✘ Text zu kurz oder leer (0/10 Punkte).");
+    }
+
+    const teil2Score = Math.round((p1_reason + p2_whenWhere + p3_askCome + p4_comm) * 10) / 10;
+
+    return {
+      teil1Items,
+      teil1Score,
+      rawEmail,
+      words,
+      teil2Score,
+      feedbackNotes,
+      totalSchreiben: teil1Score + teil2Score
+    };
+  }
+
+  function submitFullExam(auto = false) {
+    if (!auto && !confirm("Möchten Sie den gesamten Test jetzt endgültig abgeben?")) return;
+    clearInterval(timerInterval);
+
+    document.getElementById("timerDisplay").classList.remove("warning");
+    document.getElementById("timerText").textContent = "Beendet";
+    document.getElementById("moduleHoeren").classList.add("hidden");
+    document.getElementById("moduleReport").classList.remove("hidden");
+
+    document.getElementById("step3").className = "step done";
+    document.getElementById("step3").textContent = "✔ 3. Hören";
+    document.getElementById("step4").className = "step active";
+
+    // Grade Lesen
+    let lesenScore = 0;
+    let lesenRows = [];
+    for (let i = 1; i <= 15; i++) {
+      const key = `L${i}`;
+      const userAns = getRadioVal(key);
+      const corrAns = KEY_LESEN[key];
+      const isOk = userAns === corrAns;
+      if (isOk) lesenScore++;
+      lesenRows.push({ num: i, userAns, corrAns, isOk });
+    }
+
+    // Grade Hören
+    let hoerenScore = 0;
+    let hoerenRows = [];
+    for (let i = 1; i <= 15; i++) {
+      const key = `H${i}`;
+      const userAns = getRadioVal(key);
+      const corrAns = KEY_HOEREN[key];
+      const isOk = userAns === corrAns;
+      if (isOk) hoerenScore++;
+      hoerenRows.push({ num: i, userAns, corrAns, isOk });
+    }
+
+    // Grade Schreiben
+    const schr = evaluateSchreiben();
+
+    const totalMarks = lesenScore + hoerenScore + schr.totalSchreiben;
+    const maxMarks = 45;
+    const pct = ((totalMarks / maxMarks) * 100).toFixed(1);
+    const passed = totalMarks >= 27; // 60% Goethe A1 pass threshold
+
+    const nowStr = new Date().toLocaleString("de-DE");
+    document.getElementById("repMeta").textContent = `Teilnehmer: ${studentName} • Datum: ${nowStr} • Status: ${passed ? "BESTANDEN (PASSED)" : "NICHT BESTANDEN"}`;
+
+    document.getElementById("scoreHero").innerHTML = `
+      <div class="score-box total">
+        <span class="num">${totalMarks} / ${maxMarks}</span>
+        <span class="lbl">Gesamtpunktzahl (${pct}%)</span>
+      </div>
+      <div class="score-box">
+        <span class="num">${lesenScore} / 15</span>
+        <span class="lbl">Lesen</span>
+      </div>
+      <div class="score-box">
+        <span class="num">${schr.totalSchreiben} / 15</span>
+        <span class="lbl">Schreiben (KI)</span>
+      </div>
+      <div class="score-box">
+        <span class="num">${hoerenScore} / 15</span>
+        <span class="lbl">Hören</span>
+      </div>
+    `;
+
+    // Render Lesen Table
+    document.getElementById("tableLesen").innerHTML = `
+      <thead><tr><th>Aufgabe</th><th>Antwort Teilnehmer</th><th>Richtige Lösung</th><th>Status</th></tr></thead>
+      <tbody>
+        ${lesenRows.map(r => `
+          <tr>
+            <td><strong>Lesen ${r.num}</strong></td>
+            <td>${r.userAns}</td>
+            <td>${r.corrAns}</td>
+            <td>${r.isOk ? '<span class="badge-ok">Richtig (+1)</span>' : '<span class="badge-no">Falsch (0)</span>'}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    `;
+
+    // Render Hören Table
+    document.getElementById("tableHoeren").innerHTML = `
+      <thead><tr><th>Aufgabe</th><th>Antwort Teilnehmer</th><th>Richtige Lösung</th><th>Status</th></tr></thead>
+      <tbody>
+        ${hoerenRows.map(r => `
+          <tr>
+            <td><strong>Hören ${r.num}</strong></td>
+            <td>${r.userAns}</td>
+            <td>${r.corrAns}</td>
+            <td>${r.isOk ? '<span class="badge-ok">Richtig (+1)</span>' : '<span class="badge-no">Falsch (0)</span>'}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    `;
+
+    // Render Schreiben Review
+    document.getElementById("schreibenReview").innerHTML = `
+      <h4 style="margin:12px 0 6px;">Teil 1: Formular (${schr.teil1Score} / 5 Punkte)</h4>
+      <table class="review-table">
+        <thead><tr><th>Feld</th><th>Eingabe Teilnehmer</th><th>Erwartete Lösung</th><th>Status</th></tr></thead>
+        <tbody>
+          ${schr.teil1Items.map(item => `
+            <tr>
+              <td>(${item.num}) ${item.label}</td>
+              <td>${escapeHtml(item.user)}</td>
+              <td>${item.expected}</td>
+              <td>${item.ok ? '<span class="badge-ok">Richtig (+1)</span>' : '<span class="badge-no">Falsch (0)</span>'}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+
+      <h4 style="margin:16px 0 6px;">Teil 2: E-Mail (${schr.teil2Score} / 10 Punkte • ${schr.words} Wörter)</h4>
+      <div style="background:#f7fafc; border:1px solid #cbd5e0; border-radius:6px; padding:14px; margin-bottom:10px;">
+        <strong>Geschriebener Text des Teilnehmers (für manuelle Nachprüfung):</strong>
+        <pre style="white-space:pre-wrap; font-family:inherit; background:#fff; border:1px solid #e2e8f0; padding:12px; border-radius:4px; margin-top:8px;">${escapeHtml(schr.rawEmail || "(Kein Text eingegeben)")}</pre>
+      </div>
+      <div style="background:#ebf8ff; border-left:4px solid #2b6cb0; padding:12px 16px; border-radius:4px;">
+        <strong>KI-Bewertungsdetails:</strong>
+        <ul style="margin:6px 0 0 18px;">
+          ${schr.feedbackNotes.map(n => `<li>${n}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+
+    // Build Plain-Text Report for Automatic Download
+    let lines = [];
+    lines.push("====================================================================");
+    lines.push("               GERMAN TEST — START DEUTSCH 1 (REPORT)               ");
+    lines.push("====================================================================");
+    lines.push(`Name des Teilnehmers : ${studentName}`);
+    lines.push(`Datum & Uhrzeit      : ${nowStr}`);
+    lines.push(`GESAMTPUNKTZAHL      : ${totalMarks} / ${maxMarks} (${pct}%) — ${passed ? "BESTANDEN" : "NICHT BESTANDEN"}`);
+    lines.push(`  - Lesen            : ${lesenScore} / 15`);
+    lines.push(`  - Schreiben (KI)   : ${schr.totalSchreiben} / 15 (Teil 1: ${schr.teil1Score}/5, Teil 2: ${schr.teil2Score}/10)`);
+    lines.push(`  - Hören            : ${hoerenScore} / 15`);
+    lines.push("====================================================================\n");
+
+    lines.push("--- 1. LESEN (SERIAL-WISE ANTWORTEN) ---");
+    lesenRows.forEach(r => {
+      lines.push(`Lesen ${String(r.num).padStart(2, '0')}: Antwort = ${r.userAns.padEnd(8)} | Lösung = ${r.corrAns.padEnd(8)} | ${r.isOk ? "RICHTIG" : "FALSCH"}`);
+    });
+
+    lines.push("\n--- 2. HÖREN (SERIAL-WISE ANTWORTEN) ---");
+    hoerenRows.forEach(r => {
+      lines.push(`Hören ${String(r.num).padStart(2, '0')}: Antwort = ${r.userAns.padEnd(8)} | Lösung = ${r.corrAns.padEnd(8)} | ${r.isOk ? "RICHTIG" : "FALSCH"}`);
+    });
+
+    lines.push("\n--- 3. SCHREIBEN TEIL 1 (FORMULAR) ---");
+    schr.teil1Items.forEach(it => {
+      lines.push(`(${it.num}) ${it.label.padEnd(18)}: Eingabe = "${it.user}" | Lösung = "${it.expected}" | ${it.ok ? "RICHTIG" : "FALSCH"}`);
+    });
+
+    lines.push("\n--- 4. SCHREIBEN TEIL 2 (E-MAIL ORIGINALTEXT & KI-BEWERTUNG) ---");
+    lines.push(`Wortanzahl: ${schr.words} Wörter | KI-Punkte: ${schr.teil2Score} / 10`);
+    lines.push("KI-Feedback:");
+    schr.feedbackNotes.forEach(n => lines.push(`  ${n}`));
+    lines.push("\n[Geschriebener Text des Teilnehmers]:");
+    lines.push("--------------------------------------------------------------------");
+    lines.push(schr.rawEmail || "(Kein Text eingegeben)");
+    lines.push("--------------------------------------------------------------------");
+
+    generatedReportText = lines.join("\n");
+    window.scrollTo(0, 0);
+
+    // Automatic Download immediately upon submission
+    downloadReportFile();
+  }
+
+  function downloadReportFile() {
+    if (!generatedReportText) return;
+    const safeName = studentName.replace(/[^a-zA-Z0-9_-]/g, "_") || "Kandidat";
+    const blob = new Blob([generatedReportText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `German_Test_Report_${safeName}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+</script>
+</body>
+</html>
